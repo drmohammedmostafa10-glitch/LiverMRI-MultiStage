@@ -1,0 +1,7 @@
+﻿Split,Reference classifier,Test accuracy,Test macro F1,Test images
+original image-level split,1-nearest neighbor on 32×32 thumbnails (no learning),0.992,0.992,1799
+original image-level split,Random forest on background-corner statistics only (no anatomy),0.933,0.932,1799
+original image-level split,Random forest on JPEG file size only,0.937,0.937,1799
+duplicate-free grouped split,1-nearest neighbor on 32×32 thumbnails (no learning),0.614,0.602,422
+duplicate-free grouped split,Random forest on background-corner statistics only (no anatomy),0.604,0.597,422
+duplicate-free grouped split,Random forest on JPEG file size only,0.462,0.461,422

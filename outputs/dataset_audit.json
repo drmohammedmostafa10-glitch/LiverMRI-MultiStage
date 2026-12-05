@@ -1,0 +1,20 @@
+{
+  "root": "Liver_Dataset",
+  "image_count": 11991,
+  "class_counts": {
+    "Angiosarcoma": 2375,
+    "Cholangiocarcinoma": 2512,
+    "Healthy": 2400,
+    "Hemangioma": 2376,
+    "Hepatocellular_Carcinoma": 2328
+  },
+  "image_sizes": {
+    "256x256": 11991
+  },
+  "image_modes": {
+    "3-channel": 11991
+  },
+  "unreadable": [],
+  "duplicate_groups": 0,
+  "duplicate_images": 0
+}

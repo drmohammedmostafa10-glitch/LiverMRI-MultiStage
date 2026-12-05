@@ -1,0 +1,7 @@
+﻿Class,Files,Unique images,Byte-identical copies,Near-duplicate families,Images in mixed-label families
+Angiosarcoma,2375,579,1796,482,110
+Cholangiocarcinoma,2512,598,1914,237,292
+Healthy,2400,600,1800,385,166
+Hemangioma,2376,594,1782,575,77
+Hepatocellular Carcinoma,2328,582,1746,478,93
+Total,11991,2953,9038,1991,738

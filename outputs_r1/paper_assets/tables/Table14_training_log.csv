@@ -1,0 +1,53 @@
+﻿Split,Stage,Model,Epochs run,Best epoch,Training time (min),Device
+duplicate-free grouped,A0,ConvNeXt-Tiny,19,14,7.3,cuda
+duplicate-free grouped,A0,DenseNet-121,13,8,5.2,cuda
+duplicate-free grouped,A0,EfficientNet-B0,25,23,4.8,cuda
+duplicate-free grouped,A0,MobileNetV3-Small,18,13,2.8,cuda
+duplicate-free grouped,A0,ResNet-18,25,23,2.3,cuda
+duplicate-free grouped,A0,Swin-T,17,12,29.0 *,cuda
+duplicate-free grouped,A1,ConvNeXt-Tiny,16,11,7.5,cuda
+duplicate-free grouped,A1,DenseNet-121,25,22,9.9,cuda
+duplicate-free grouped,A1,EfficientNet-B0,25,23,5.7,cuda
+duplicate-free grouped,A1,MobileNetV3-Small,23,18,3.7,cuda
+duplicate-free grouped,A1,ResNet-18,22,17,11.3 *,cuda
+duplicate-free grouped,A1,Swin-T,21,16,7.6,cuda
+duplicate-free grouped,A2,ConvNeXt-Tiny,13,8,6.0,cuda
+duplicate-free grouped,A2,DenseNet-121,15,10,6.1,cuda
+duplicate-free grouped,A2,EfficientNet-B0,14,9,3.2,cuda
+duplicate-free grouped,A2,MobileNetV3-Small,12,7,2.0,cuda
+duplicate-free grouped,A2,ResNet-18,9,4,1.2,cuda
+duplicate-free grouped,A2,Swin-T,13,8,4.7,cuda
+duplicate-free grouped,A3,ConvNeXt-Tiny,23,13,0.3,cuda
+duplicate-free grouped,A3,DenseNet-121,26,16,0.5,cuda
+duplicate-free grouped,A3,EfficientNet-B0,47,37,0.4,cuda
+duplicate-free grouped,A3,MobileNetV3-Small,13,3,0.2,cuda
+duplicate-free grouped,A3,ResNet-18,20,10,0.2,cuda
+duplicate-free grouped,A3,Swin-T,35,25,0.3,cuda
+duplicate-free grouped,C1,EfficientNet-B0,25,25,17.4 *,cuda
+duplicate-free grouped,C1,ResNet-18,20,15,4.8,cuda
+duplicate-free grouped,C2,EfficientNet-B0,19,14,3.0,cuda
+duplicate-free grouped,C2,ResNet-18,25,20,2.5,cuda
+original image-level,A0,ConvNeXt-Tiny,25,25,54.6,cuda
+original image-level,A0,DenseNet-121,25,25,53.2,cuda
+original image-level,A0,EfficientNet-B0,20,15,24.9,cuda
+original image-level,A0,MobileNetV3-Small,25,22,22.3,cuda
+original image-level,A0,ResNet-18,17,12,11.3,cuda
+original image-level,A0,Swin-T,25,21,44.8,cuda
+original image-level,A1,ConvNeXt-Tiny,16,11,22.5,cuda
+original image-level,A1,DenseNet-121,25,25,54.5,cuda
+original image-level,A1,EfficientNet-B0,25,23,23.3,cuda
+original image-level,A1,MobileNetV3-Small,25,25,15.9,cuda
+original image-level,A1,ResNet-18,24,19,17.1,cuda
+original image-level,A1,Swin-T,16,11,19.2,cuda
+original image-level,A2,ConvNeXt-Tiny,19,14,66.1,cuda
+original image-level,A2,DenseNet-121,25,25,34.8,cuda
+original image-level,A2,EfficientNet-B0,25,23,20.6,cuda
+original image-level,A2,MobileNetV3-Small,25,25,217.4 *,cuda
+original image-level,A2,ResNet-18,23,18,10.5,cuda
+original image-level,A2,Swin-T,22,17,26.0,cuda
+original image-level,A3,ConvNeXt-Tiny,22,12,0.2,cuda
+original image-level,A3,DenseNet-121,16,6,0.2,cuda
+original image-level,A3,EfficientNet-B0,16,6,0.2,cuda
+original image-level,A3,MobileNetV3-Small,24,14,0.2,cuda
+original image-level,A3,ResNet-18,18,8,0.1,cuda
+original image-level,A3,Swin-T,20,10,0.2,cuda

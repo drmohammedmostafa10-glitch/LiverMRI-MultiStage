@@ -1,0 +1,12 @@
+﻿Property,Dataset page (uploader),This study's audit
+Source,"Liver Cancer Multiclass Dataset, Kaggle account ""ucimachinelearning"" (display name ""UCI Machine Learning""), https://www.kaggle.com/datasets/ucimachinelearning/liver-cancer-multiclass-dataset, version 1 (released 2025-12-04)",Downloaded copy audited file by file
+Licence,CC0-1.0,—
+"Origin, patients, labelling","none given (no institution, publication, patient count or labelling procedure)",Not recoverable from the files
+Modality,MRI (cross-sectional 2D slices),Not verifiable from the JPEG files (no acquisition metadata)
+Total images,"11,002 (class counts listed sum to 11,992)","11,991 files; 2,953 distinct images"
+  Angiosarcoma,"2,376","2,375 files; 579 distinct"
+  Cholangiocarcinoma,"2,512","2,512 files; 598 distinct"
+  Healthy,"2,400","2,400 files; 600 distinct"
+  Hemangioma,"2,376","2,376 files; 594 distinct"
+  Hepatocellular Carcinoma,"2,328","2,328 files; 582 distinct"
+Augmentation / duplication,not mentioned,"Byte-identical copies per distinct image: 2,908 images ×4, 43 images ×8, 1 image ×3, 1 image ×12 (the class folders largely repeat the same image set); 1,425 distinct images are near-identical to, or flipped/rotated versions of, other images; 166 near-duplicate families span more than one class"

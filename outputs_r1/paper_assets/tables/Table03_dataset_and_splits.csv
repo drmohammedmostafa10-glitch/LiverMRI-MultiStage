@@ -1,0 +1,7 @@
+﻿Class,Files,Unique images,Near-duplicate families,Image-level train,Image-level validation,Image-level test,Grouped train,Grouped validation,Grouped test
+Angiosarcoma,2375,579,482,1662,356,357,413,83,83
+Cholangiocarcinoma,2512,598,237,1758,377,377,426,86,86
+Healthy,2400,600,385,1680,360,360,429,86,85
+Hemangioma,2376,594,575,1663,357,356,424,85,85
+Hepatocellular Carcinoma,2328,582,478,1630,349,349,416,83,83
+Total,11991,2953,1991,8393,1799,1799,2108,423,422

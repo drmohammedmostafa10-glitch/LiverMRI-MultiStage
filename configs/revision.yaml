@@ -1,0 +1,51 @@
+# Revision-1 protocol. The original configuration (default.yaml) is kept unchanged for reproducing
+# the submitted results. Paths are relative to the Code folder.
+seed: 42
+dataset_root: Liver_Dataset
+output_dir: outputs_r1
+image_size: 224
+validation_fraction: 0.15
+test_fraction: 0.15
+near_duplicate_threshold: 0.97   # flip-invariant thumbnail correlation defining a near-duplicate family
+
+benchmarks:
+  enhancement_samples: 250
+  segmentation_samples: 100
+  feature_backbone: resnet18
+
+training:
+  models:
+    - resnet18
+    - densenet121
+    - efficientnet_b0
+    - mobilenet_v3_small
+    - convnext_tiny
+    - swin_t
+  pretrained: true
+  batch_size: 16
+  epochs: 25
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  patience: 5
+  num_workers: 0
+
+protocols:
+  grouped:        # leakage-controlled: exact copies removed, near-duplicate families kept in one partition
+    seeds: [42, 43, 44]
+  image_level:    # the split used in the original submission (kept for comparison)
+    seeds: [42]
+
+# Dataset card as published by the uploader (Kaggle public API, read 2026-12-04). Used only to cite the source
+# and to compare the uploader's claims with the audit; no experimental number comes from here.
+dataset_card:
+  title: Liver Cancer Multiclass Dataset
+  url: https://www.kaggle.com/datasets/ucimachinelearning/liver-cancer-multiclass-dataset
+  uploader: Kaggle account "ucimachinelearning" (display name "UCI Machine Learning")
+  version: 1 (released 2025-12-04)
+  licence: CC0-1.0
+  accessed: 2026-12-04
+  stated_modality: MRI (cross-sectional 2D slices)
+  stated_total: 11002
+  stated_class_counts: {Angiosarcoma: 2376, Cholangiocarcinoma: 2512, Healthy: 2400, Hemangioma: 2376, Hepatocellular_Carcinoma: 2328}
+  stated_source: none given (no institution, publication, patient count or labelling procedure)
+  stated_augmentation: not mentioned

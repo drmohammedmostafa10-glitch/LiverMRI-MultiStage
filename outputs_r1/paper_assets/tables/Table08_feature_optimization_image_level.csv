@@ -1,0 +1,8 @@
+﻿Rank,Method,Features kept,Validation accuracy,Validation macro F1
+1,None (standardized),960,0.998,0.998
+2,PCA,256,0.996,0.996
+3,L1 logistic,256,0.995,0.995
+4,Mutual information,256,0.991,0.991
+5,Extra Trees,256,0.987,0.987
+6,ANOVA F,256,0.986,0.986
+,"None, unscaled (as submitted)",960,0.956,0.956

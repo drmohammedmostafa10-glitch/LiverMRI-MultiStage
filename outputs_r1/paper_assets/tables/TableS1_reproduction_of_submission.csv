@@ -1,0 +1,8 @@
+﻿Item in original submission,Status,Note
+Table 3 split,Reproduced exactly,"Train/validation/test = 8,393/1,799/1,799 (manuscript printed 1,798/1,800 for validation/test)."
+Table 4 / Fig 6 (baseline),Not produced by any experiment,Values are typed into generate_paper.py; no code computes them. Replaced by measured A0 results.
+Table 5 (enhancement),Reproduced exactly (max |Δ| = 2.3e-13),
+Table 6 (segmentation),Reproduced exactly (max |Δ| = 5.6e-17),
+Table 7 (feature optimization),Reproduced exactly (max |Δ| = 0.0e+00),Re-run on CPU. Embeddings used neutrosophic inputs; only PCA standardized its input.
+Table 8 / Fig 11 ('complete framework'),Reproduced from saved checkpoints,"Saved accuracies are reproduced only with Neutrosophic preprocessing (no segmentation, no feature optimization); checkpoints trained for 1 epoch(s)."
+Fig 7 ('baseline' confusion matrices),Mislabelled,"Shows the Table 8 run, not a baseline."

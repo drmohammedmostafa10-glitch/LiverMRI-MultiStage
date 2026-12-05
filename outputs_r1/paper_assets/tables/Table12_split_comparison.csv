@@ -1,0 +1,13 @@
+﻿Model,Configuration,Original image-level — Accuracy,Original image-level — Macro F1,Duplicate-free grouped — Accuracy,Duplicate-free grouped — Macro F1
+ResNet-18,A0 Baseline,1.000,1.000,1.000,1.000
+ResNet-18,A3 Full framework,1.000,1.000,0.960,0.960
+DenseNet-121,A0 Baseline,1.000,1.000,1.000,1.000
+DenseNet-121,A3 Full framework,1.000,1.000,0.976,0.976
+EfficientNet-B0,A0 Baseline,1.000,1.000,1.000,1.000
+EfficientNet-B0,A3 Full framework,1.000,1.000,0.967,0.967
+MobileNetV3-Small,A0 Baseline,1.000,1.000,1.000,1.000
+MobileNetV3-Small,A3 Full framework,1.000,1.000,0.941,0.941
+ConvNeXt-Tiny,A0 Baseline,1.000,1.000,1.000,1.000
+ConvNeXt-Tiny,A3 Full framework,1.000,1.000,0.986,0.986
+Swin-T,A0 Baseline,1.000,1.000,1.000,1.000
+Swin-T,A3 Full framework,1.000,1.000,0.976,0.976

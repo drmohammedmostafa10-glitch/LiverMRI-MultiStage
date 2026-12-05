@@ -1,0 +1,18 @@
+{
+  "os": "Windows 11 (10.0.26300)",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "python": "3.12.10",
+  "torch": "2.13.0+cu130",
+  "torchvision": "0.28.0+cu130",
+  "cuda_available": "True",
+  "opencv": "5.0.0",
+  "scikit_learn": "1.9.0",
+  "numpy": "2.5.1",
+  "pandas": "3.0.5",
+  "matplotlib": "3.11.1",
+  "seaborn": "0.13.2",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "gpu_memory_gb": "11.9",
+  "cuda_runtime": "13.0",
+  "ram_gb": "31.4"
+}

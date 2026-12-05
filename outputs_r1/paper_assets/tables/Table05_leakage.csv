@@ -1,0 +1,3 @@
+﻿Split,Test images,Test images with a byte-identical copy in training,Test images with a near-duplicate family member in training,Validation images with a byte-identical copy in training
+Original image-level split,1799,97.2%,98.8%,97.2%
+Duplicate-free grouped split,422,0.0%,0.0%,0.0%

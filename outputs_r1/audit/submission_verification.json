@@ -1,0 +1,61 @@
+{
+  "split_identical": true,
+  "split_sizes": {
+    "train": 8393,
+    "test": 1799,
+    "validation": 1799
+  },
+  "table5_enhancement_max_abs_diff": 2.2737367544323206e-13,
+  "table6_segmentation_max_abs_diff": 5.551115123125783e-17,
+  "table7_device": "cpu",
+  "table7_features_max_abs_diff": 0.0,
+  "table8_checkpoints": {
+    "swin_t": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 1.0,
+      "accuracy_with_neutrosophic": 1.0,
+      "accuracy_with_original": 1.0,
+      "accuracy_with_histogram_equalization": 0.9138410227904391
+    },
+    "efficientnet_b0": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 1.0,
+      "accuracy_with_neutrosophic": 1.0,
+      "accuracy_with_original": 0.7665369649805448,
+      "accuracy_with_histogram_equalization": 0.3802112284602557
+    },
+    "resnet18": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 0.9983324068927182,
+      "accuracy_with_neutrosophic": 0.9983324068927182,
+      "accuracy_with_original": 0.811561978877154,
+      "accuracy_with_histogram_equalization": 0.41856586992773764
+    },
+    "densenet121": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 0.9977765425236242,
+      "accuracy_with_neutrosophic": 0.9977765425236242,
+      "accuracy_with_original": 0.9733185102834908,
+      "accuracy_with_histogram_equalization": 0.8360200111172874
+    },
+    "convnext_tiny": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 0.9549749861033908,
+      "accuracy_with_neutrosophic": 0.9549749861033908,
+      "accuracy_with_original": 0.9694274596998332,
+      "accuracy_with_histogram_equalization": 0.5052807115063924
+    },
+    "mobilenet_v3_small": {
+      "epochs_in_training_history": 1,
+      "saved_accuracy": 0.4602556976097832,
+      "accuracy_with_neutrosophic": 0.4602556976097832,
+      "accuracy_with_original": 0.6342412451361867,
+      "accuracy_with_histogram_equalization": 0.3952195664257921
+    }
+  },
+  "table4_values_hard_coded_in_generate_paper": true,
+  "default_config_preprocessing": {
+    "enhancement": "neutrosophic",
+    "segmentation": "none"
+  }
+}

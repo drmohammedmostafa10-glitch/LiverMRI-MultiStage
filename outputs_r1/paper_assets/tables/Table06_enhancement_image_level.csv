@@ -1,0 +1,7 @@
+﻿Rank,Method,Entropy,Contrast (SD),Laplacian sharpness,Composite score
+1,Histogram equalization,5.967,73.46,3239.9,0.827
+2,CLAHE,6.719,72.73,1193.0,0.826
+3,Unsharp masking,6.264,69.46,1330.4,-0.153
+4,Gamma correction,6.206,71.38,592.3,-0.156
+5,Neutrosophic,5.713,72.93,331.0,-0.531
+6,Original,6.143,67.76,588.3,-0.814
