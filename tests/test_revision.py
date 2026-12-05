@@ -13,6 +13,7 @@ from liver_cancer.revision import (
     build_cache,
     create_grouped_split,
     paired_difference_interval,
+    per_class_intervals,
     preprocess_image,
 )
 
@@ -69,3 +70,16 @@ def test_paired_difference_interval() -> None:
         worse.append(prediction)
     delta, low, high = paired_difference_interval(labels, perfect, worse, groups, n_boot=200)
     assert delta < 0 and low <= delta <= high < 0
+
+
+def test_per_class_intervals() -> None:
+    labels = np.repeat(np.array(["a", "b", "c"]), 30)
+    groups = np.arange(len(labels)) // 3
+    table = per_class_intervals(labels, labels.copy(), groups, n_boot=100)
+    assert list(table["class"]) == ["a", "b", "c"] and (table.support == 30).all()
+    assert (table[["precision", "recall", "f1", "f1_ci_low", "f1_ci_high"]] == 1.0).all().all()
+    wrong = labels.copy()
+    wrong[:6] = "b"                                            # six "a" images predicted as "b"
+    table = per_class_intervals(labels, wrong, groups, n_boot=200).set_index("class")
+    assert table.loc["a", "recall"] == 24 / 30
+    assert table.loc["a", "recall_ci_low"] <= table.loc["a", "recall"] <= table.loc["a", "recall_ci_high"]

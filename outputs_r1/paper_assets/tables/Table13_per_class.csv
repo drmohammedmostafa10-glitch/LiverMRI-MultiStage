@@ -1,6 +1,6 @@
-﻿Class,Precision,Recall (sensitivity),F1,Test images
-Angiosarcoma,1.000,0.964,0.982,83
-Cholangiocarcinoma,0.966,1.000,0.983,86
-Healthy,1.000,1.000,1.000,85
-Hemangioma,1.000,0.965,0.982,85
-Hepatocellular Carcinoma,0.965,1.000,0.982,83
+﻿Class,Precision [95% CI],Recall (sensitivity) [95% CI],F1 [95% CI],Test images
+Angiosarcoma,"1.000 [1.000, 1.000]","0.964 [0.916, 1.000]","0.982 [0.956, 1.000]",83
+Cholangiocarcinoma,"0.966 [0.917, 1.000]","1.000 [1.000, 1.000]","0.983 [0.957, 1.000]",86
+Healthy,"1.000 [1.000, 1.000]","1.000 [1.000, 1.000]","1.000 [1.000, 1.000]",85
+Hemangioma,"1.000 [1.000, 1.000]","0.965 [0.919, 1.000]","0.982 [0.958, 1.000]",85
+Hepatocellular Carcinoma,"0.965 [0.920, 1.000]","1.000 [1.000, 1.000]","0.982 [0.958, 1.000]",83

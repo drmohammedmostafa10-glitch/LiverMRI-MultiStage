@@ -33,7 +33,7 @@ from docx.shared import Inches, Pt
 from PIL import Image
 
 from liver_cancer.enhancement import ENHANCEMENT_METHODS
-from liver_cancer.revision import paired_stage_comparison, preprocess_image
+from liver_cancer.revision import paired_stage_comparison, per_class_intervals, preprocess_image
 from liver_cancer.segmentation import SEGMENTATION_METHODS
 
 ROOT = Path(__file__).resolve().parent
@@ -62,11 +62,14 @@ METHOD_NAMES = {
 }
 PALETTE = ["#2F5D8A", "#4F9A94", "#E0A030", "#B5543C", "#7A5C99", "#6B8E23"]
 SCORE_FLOOR = 0.90   # common lower y-limit of the result figures, so that they can be compared directly
+PRINT_WIDTH = 6.5    # inches: every figure is printed at this width in the manuscript
+MIN_PRINT_PT = 8.0   # smallest font size at print size
 CLASS_ABBR = {"Angiosarcoma": "AS", "Cholangiocarcinoma": "CC", "Healthy": "Healthy", "Hemangioma": "HEM",
               "Hepatocellular_Carcinoma": "HCC"}
 
-plt.rcParams.update({"font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10, "legend.fontsize": 9,
-                     "figure.dpi": 100, "savefig.dpi": 300, "font.family": "DejaVu Sans"})
+plt.rcParams.update({"font.size": 8.5, "axes.titlesize": 9, "axes.labelsize": 8.5, "legend.fontsize": 8,
+                     "xtick.labelsize": 8, "ytick.labelsize": 8, "figure.dpi": 100, "savefig.dpi": 300,
+                     "font.family": ["Arial", "DejaVu Sans"]})
 
 CONTROL_FACTS: dict[str, float] = {}                         # measured in figure_controls, quoted in Table 15
 TABLE_LIST: list[tuple[str, str, pd.DataFrame, str]] = []   # (id, caption, frame, note)
@@ -90,9 +93,27 @@ def add_table(table_id: str, caption: str, frame: pd.DataFrame, note: str = "") 
     TABLE_LIST.append((table_id, caption, frame, note))
 
 
+def _enlarge_text(figure: plt.Figure) -> None:
+    """Enlarge any text that would print below MIN_PRINT_PT when the figure is printed PRINT_WIDTH inches wide."""
+    from matplotlib.text import Text
+
+    smallest = MIN_PRINT_PT * figure.get_figwidth() / PRINT_WIDTH
+    changed = False
+    for text in figure.findobj(Text):
+        if text.get_text().strip() and text.get_fontsize() < smallest:
+            text.set_fontsize(smallest)
+            changed = True
+    if changed and figure.get_layout_engine() is None and getattr(figure, "_relayout", True):
+        try:
+            figure.tight_layout()
+        except Exception:  # layouts with manually placed axes keep their positions
+            pass
+
+
 def add_figure(figure_id: str, caption: str, figure: plt.Figure) -> None:
+    _enlarge_text(figure)
     path = FIGURES / f"{figure_id}.png"
-    figure.savefig(path, bbox_inches="tight", facecolor="white")
+    figure.savefig(path, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(figure)
     FIGURE_LIST.append((figure_id, caption, path))
 
@@ -137,53 +158,58 @@ def stage_label(stage: str, sel: dict) -> str:
 
 # --------------------------------------------------------------------------- figures: data
 def figure_workflow(sel: dict) -> None:
-    figure, axis = plt.subplots(figsize=(13, 5.2))
-    axis.set_xlim(0, 13)
-    axis.set_ylim(0, 5.2)
+    width, height = PRINT_WIDTH, 3.35
+    figure = plt.figure(figsize=(width, height))
+    figure._relayout = False
+    axis = figure.add_axes((0, 0, 1, 1))
+    axis.set_xlim(0, width)
+    axis.set_ylim(0, height)
     axis.axis("off")
 
-    def box(x, y, w, h, text, color, bold=False):
-        axis.add_patch(plt.Rectangle((x, y), w, h, facecolor=color, edgecolor="#22313F", linewidth=1.2, zorder=2))
-        axis.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=9, fontweight="bold" if bold else "normal", zorder=3)
+    def box(x, y, w, h, text, color):
+        axis.add_patch(plt.Rectangle((x, y), w, h, facecolor=color, edgecolor="#22313F", linewidth=0.9, zorder=2))
+        axis.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=8, linespacing=1.15, zorder=3)
 
-    def arrow(x1, y1, x2, y2, style="-|>"):
-        axis.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops={"arrowstyle": style, "color": "#22313F", "lw": 1.4})
+    def arrow(x1, y1, x2, y2):
+        axis.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops={"arrowstyle": "-|>", "color": "#22313F", "lw": 1.0,
+                                                                   "shrinkA": 0, "shrinkB": 0})
 
-    label = {"fontsize": 10, "fontweight": "bold", "zorder": 6, "bbox": {"facecolor": "white", "edgecolor": "none", "pad": 1.5}}
-    axis.text(0.1, 4.95, "(a) Data audit and leakage-controlled split", **label)
-    box(0.1, 3.7, 2.2, 1.0, "11,991 JPEG files\n5 class folders", "#E8EEF4")
-    box(2.8, 3.7, 2.4, 1.0, "Exact-copy removal\n(SHA-256)", "#E8EEF4")
-    box(5.7, 3.7, 2.6, 1.0, "Near-duplicate families\n(flip-invariant correlation)", "#E8EEF4")
-    box(8.8, 3.7, 4.0, 1.0, "Stratified grouped split\n(families never cross partitions)\ntrain / validation / test", "#E8EEF4")
-    for x1, x2 in ((2.3, 2.8), (5.2, 5.7), (8.3, 8.8)):
-        arrow(x1, 4.2, x2, 4.2)
+    def row(xs_widths, y, h, texts, color, gap):
+        x, placed = 0.02, []
+        for w, text in zip(xs_widths, texts):
+            box(x, y, w, h, text, color)
+            placed.append((x, w))
+            x += w + gap
+        for (x1, w1), (x2, _) in zip(placed, placed[1:]):
+            arrow(x1 + w1, y + h / 2, x2, y + h / 2)
+        return placed
 
-    axis.text(0.1, 3.2, "(b) Classification pipeline (green: rank-1 method of six, chosen on validation data only)", **label)
-    steps = ["Resize\n224×224", "Enhancement", "Foreground\nmask", "CNN / Swin backbone\n4-stage multi-scale\npooling + concat",
-             "Feature\noptimization", "Head: 512 → ReLU\n→ Dropout 0.3 → 5", "Class\nprobabilities"]
-    widths = [1.4, 1.4, 1.4, 2.3, 1.5, 1.7, 1.4]
-    x = 0.1
-    centers = []
-    for step, w in zip(steps, widths):
-        box(x, 0.1, w, 1.1, step, "#FFF4E0")
-        centers.append((x, w))
-        x += w + 0.25
-    for (x1, w1), (x2, _) in zip(centers, centers[1:]):
-        arrow(x1 + w1, 0.65, x2, 0.65)
-    chosen = ((1, "Enhancement\nbenchmark", sel.get("enhancement"), 1.5), (2, "Foreground-\nextraction\nbenchmark", sel.get("segmentation"), 1.5),
-              (4, "Feature-selection\nbenchmark", sel.get("feature_optimization"), 2.0))
-    for index, title, choice, bw in chosen:
-        cx, cw = centers[index]
-        box(cx + cw / 2 - bw / 2, 1.75, bw, 1.15, f"{title}\n→ {method(choice or '—')}", "#EAF4EA")
-        arrow(cx + cw / 2, 1.75, cx + cw / 2, 1.2)
+    label = {"fontsize": 8.5, "fontweight": "bold", "va": "bottom"}
+    axis.text(0.02, 3.12, "(a) Data audit and leakage-controlled split", **label)
+    row([1.22, 1.22, 1.5, 1.92], 2.33, 0.72,
+        ["11,991 JPEG files\n5 class folders", "Exact-copy\nremoval\n(SHA-256)",
+         "Near-duplicate\nfamilies (flip-\ninvariant\ncorrelation)",
+         "Stratified grouped split\n(families never cross\npartitions): train /\nvalidation / test"], "#E8EEF4", 0.19)
+    axis.text(0.02, 2.0, "(b) Classification pipeline (green: rank-1 of six methods, chosen on validation data)", **label)
+    pipeline = row([1.04, 1.04, 1.42, 1.18, 1.06], 0.04, 0.66,
+                   ["Enhancement", "Foreground\nmask", "Pretrained backbone,\n4-stage pooling\n+ concatenation",
+                    "Feature\noptimization", "Head and\nclass\nprobabilities"], "#FFF4E0", 0.155)
+    benchmarks = ((0, "Enhancement\nbenchmark", sel.get("enhancement")), (1, "Foreground\nbenchmark", sel.get("segmentation")),
+                  (3, "Feature-selection\nbenchmark", sel.get("feature_optimization")))
+    for index, title, choice in benchmarks:
+        x, w = pipeline[index]
+        name = method(choice or "—").replace("Mutual information", "Mutual\ninformation")
+        box(x, 1.08, w, 0.76, f"{title}\n→ {name}", "#EAF4EA")
+        arrow(x + w / 2, 1.08, x + w / 2, 0.7)
     add_figure("Fig01_workflow", "Workflow of the revised study. (a) Duplicate audit and leakage-controlled split. "
-               "(b) Classification pipeline; each green box is a benchmark of six alternatives run on validation images only, and "
-               "its rank-1 method is used in the pipeline. Ablation stages A0–A3 switch these stages on cumulatively.", figure)
+               "(b) Classification pipeline applied to images resized to 224 × 224 pixels; each green box is a benchmark of six "
+               "alternatives run on validation images only, and its rank-1 method is used in the pipeline. Ablation stages A0–A3 "
+               "switch these stages on cumulatively.", figure)
 
 
 def figure_and_table_dataset(audit: pd.DataFrame, by_class: pd.DataFrame, summary: dict, splits: dict[str, pd.DataFrame]) -> None:
     classes = [c for c in by_class["class"] if c != "Total"]
-    figure, axis = plt.subplots(figsize=(9, 4))
+    figure, axis = plt.subplots(figsize=(6.5, 3.0))
     x = np.arange(len(classes))
     files = by_class.set_index("class").loc[classes, "files"]
     unique = by_class.set_index("class").loc[classes, "unique_images"]
@@ -307,9 +333,14 @@ def figure_duplicates(audit: pd.DataFrame) -> None:
         name = max(options, key=lambda k: np.corrcoef(ref, options[k][0].ravel())[0, 1])
         return options[name][1], name
 
-    figure, axes = plt.subplots(3, 4, figsize=(10, 8.6))
+    height = 6.2
+    figure, axes = plt.subplots(3, 4, figsize=(6.5, height), gridspec_kw={"hspace": 0.72, "wspace": 0.06})
+    figure.subplots_adjust(top=0.9, bottom=0.05, left=0.01, right=0.99)
+    figure._relayout = False   # fixed layout: row headings sit above the (up to three-line) image titles
     for row, (frame, title) in enumerate(rows):
-        axes[row, 0].annotate(title, xy=(0, 1.22), xycoords="axes fraction", fontsize=10, fontweight="bold", ha="left")
+        lines = 3 if row == 2 else 2
+        top = axes[row, 0].get_position().y1 + (lines * 8 * 1.3 + 6) / 72 / height
+        figure.text(0.01, top, title, fontsize=8.5, fontweight="bold", ha="left", va="bottom")
         for col in range(4):
             axis = axes[row, col]
             axis.axis("off")
@@ -321,15 +352,14 @@ def figure_duplicates(audit: pd.DataFrame) -> None:
                         image, flip = aligned(frame.iloc[col - 1].path, item.path)
                     else:
                         image = cv2.cvtColor(cv2.imread(item.path), cv2.COLOR_BGR2RGB)
-                    title = f"{item['name']} ({cls(item.label)})\n" + (f"[displayed {flip}]" if flip else " ")
+                    title = f"{item['name']}\n({cls(item.label)})\n" + (f"[displayed {flip}]" if flip else " ")
                 else:
                     image = cv2.cvtColor(cv2.imread(item.path), cv2.COLOR_BGR2RGB)
                     title = f"{item['name']}\n({cls(item.label)})"
                 axis.imshow(image)
                 axis.set_title(title, fontsize=8)
     for k, (score, a, b) in enumerate(pairs[:2]):
-        axes[2, 2 * k].annotate(f"r = {score:.3f}", xy=(1.0, -0.08), xycoords="axes fraction", ha="center", fontsize=8)
-    figure.tight_layout(h_pad=3.2)
+        axes[2, 2 * k].annotate(f"r = {score:.3f}", xy=(1.03, -0.12), xycoords="axes fraction", ha="center", fontsize=8)
     add_figure("Fig03_duplicate_examples", "Examples from the duplicate audit. Top: four byte-identical files. Middle: distinct files "
                "of one near-duplicate family. Bottom: the two most similar cross-class pairs (flip-invariant thumbnail correlation r), "
                "i.e. the same slice stored under two diagnoses; the second image of each pair is displayed in the orientation that "
@@ -346,7 +376,7 @@ def figure_controls(manifest: pd.DataFrame) -> None:
     test = manifest[manifest.split == "test"].sort_values("path")
     classes = sorted(test.label.unique())
     gain = 4
-    figure, axes = plt.subplots(3, 5, figsize=(12, 7.6))
+    figure, axes = plt.subplots(3, 5, figsize=(6.5, 4.5))
     for col, c in enumerate(classes):
         path = test[test.label == c].path.iloc[0]
         for row, (variant, title) in enumerate((("none", "Full image"), ("control-body_only", "Body only"),
@@ -363,9 +393,9 @@ def figure_controls(manifest: pd.DataFrame) -> None:
             axes[row, col].set_xticks([])
             axes[row, col].set_yticks([])
             if row == 0:
-                axes[row, col].set_title(cls(c), fontsize=9)
+                axes[row, col].set_title(cls(c).replace("Hepatocellular ", "Hepatocellular\n"), fontsize=8.5)
             if col == 0:
-                axes[row, col].set_ylabel(title, fontsize=10)
+                axes[row, col].set_ylabel(title, fontsize=8.5)
     figure.tight_layout()
 
     # How often does the body reach into the corner patches? (measured on the test partition, reported in the caption)
@@ -385,11 +415,11 @@ def figure_controls(manifest: pd.DataFrame) -> None:
 def figure_class_samples(audit: pd.DataFrame) -> None:
     reps = audit[audit.is_representative].sort_values("name")
     classes = sorted(reps.label.unique())
-    figure, axes = plt.subplots(1, 5, figsize=(13, 3.1))
+    figure, axes = plt.subplots(1, 5, figsize=(6.5, 2.0))
     for axis, c in zip(axes, classes):
         item = reps[reps.label == c].iloc[0]
         axis.imshow(cv2.cvtColor(cv2.imread(item.path), cv2.COLOR_BGR2RGB))
-        axis.set_title(f"{cls(c)}\n{item['name']}", fontsize=9)
+        axis.set_title(cls(c).replace("Hepatocellular ", "Hepatocellular\n") + "\n" + item["name"], fontsize=8.5)
         axis.axis("off")
     figure.tight_layout()
     add_figure("Fig04_class_samples", "Representative image from each class folder (first unique file in alphabetical order).", figure)
@@ -414,7 +444,7 @@ def benchmarks(protocol: str, sel: dict, manifest: pd.DataFrame, primary: bool) 
     if primary:
         detailed = enh.set_index("method")[["entropy", "contrast", "sharpness", "quality_proxy"]]
         normalized = (detailed - detailed.min()) / (detailed.max() - detailed.min())
-        figure, axis = plt.subplots(figsize=(9, 4))
+        figure, axis = plt.subplots(figsize=(6.5, 3.0))
         normalized.loc[enh.method].rename(index=method).rename(columns={"entropy": "Entropy", "contrast": "Contrast",
             "sharpness": "Sharpness", "quality_proxy": "Composite"}).plot.bar(ax=axis, color=PALETTE[:4], width=0.8)
         axis.set_ylabel("Min–max normalized value")
@@ -423,7 +453,9 @@ def benchmarks(protocol: str, sel: dict, manifest: pd.DataFrame, primary: bool) 
         axis.set_xticklabels(axis.get_xticklabels(), rotation=20, ha="right")
         axis.legend(frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0))
         axis.spines[["top", "right"]].set_visible(False)
-        add_figure("Fig06_enhancement_benchmark", "Enhancement benchmark: min–max normalized no-reference metrics on validation images.", figure)
+        add_figure("Fig06_enhancement_benchmark", "Enhancement benchmark on validation images. For display, each metric and "
+                   "the composite score are rescaled to 0–1 across the six methods; the composite score itself is the mean of "
+                   "the z-standardized metrics.", figure)
 
     seg = pd.read_csv(base / "segmentation" / "segmentation_comparison.csv")
     table = pd.DataFrame({"Rank": seg["rank"], "Method": seg.method.map(method), "Contrast": seg.contrast.round(3),
@@ -434,7 +466,7 @@ def benchmarks(protocol: str, sel: dict, manifest: pd.DataFrame, primary: bool) 
               "it is not a measure of tumor-segmentation accuracy (no expert masks exist).", table,
               f"Selected: {method(sel['segmentation'])}.")
     if primary:
-        figure, axis = plt.subplots(figsize=(8, 3.6))
+        figure, axis = plt.subplots(figsize=(6.5, 2.9))
         axis.bar(seg.method.map(method), seg.proxy_score, color="#4F9A94")
         axis.bar_label(axis.containers[0], fmt="%.3f", fontsize=8)
         axis.set_ylabel("Proxy score (no ground truth)")
@@ -451,7 +483,7 @@ def benchmarks(protocol: str, sel: dict, manifest: pd.DataFrame, primary: bool) 
               "and the same logistic-regression classifier; the last row reproduces the unscaled 'no reduction' setting of the "
               "original submission.", table, f"Selected: {method(sel['feature_optimization'])}.")
     if primary:
-        figure, axis = plt.subplots(figsize=(8.5, 3.6))
+        figure, axis = plt.subplots(figsize=(6.5, 2.9))
         colors = ["#2F5D8A"] * (len(feat) - 1) + ["#B0B0B0"]
         axis.bar(feat.method.map(method), feat.macro_f1, color=colors)
         axis.bar_label(axis.containers[0], fmt="%.3f", fontsize=8)
@@ -466,7 +498,7 @@ def benchmarks(protocol: str, sel: dict, manifest: pd.DataFrame, primary: bool) 
 def figure_examples(sel: dict, manifest: pd.DataFrame) -> None:
     tumour = manifest[(manifest.split == "validation") & (manifest.label == "Hepatocellular_Carcinoma")].sort_values("path").iloc[0]
     image = cv2.resize(cv2.cvtColor(cv2.imread(tumour.path), cv2.COLOR_BGR2RGB), (224, 224), interpolation=cv2.INTER_AREA)
-    figure, axes = plt.subplots(2, 3, figsize=(9, 6.4))
+    figure, axes = plt.subplots(2, 3, figsize=(6.5, 4.7))
     for axis, (name, fn) in zip(axes.flat, ENHANCEMENT_METHODS.items()):
         axis.imshow(fn(image))
         axis.set_title(method(name) + (" (selected)" if name == sel["enhancement"] else ""), fontsize=9)
@@ -475,7 +507,7 @@ def figure_examples(sel: dict, manifest: pd.DataFrame) -> None:
     add_figure("Fig05_enhancement_examples", f"The six enhancement alternatives applied to one validation image ({Path(tumour.path).name}).", figure)
 
     enhanced = preprocess_image(tumour.path, sel["enhancement"], "none", 224)
-    figure, axes = plt.subplots(2, 3, figsize=(9, 6.4))
+    figure, axes = plt.subplots(2, 3, figsize=(6.5, 4.7))
     for axis, (name, fn) in zip(axes.flat, SEGMENTATION_METHODS.items()):
         mask = fn(enhanced) > 0
         overlay = enhanced.copy()
@@ -505,7 +537,7 @@ def results(runs: pd.DataFrame, sel_main: dict) -> None:
                   "AUC is computed from softmax probabilities (one-vs-rest, macro average).")
         part = runs[(runs.protocol == protocol) & (runs.stage == stage)]
         shown = ["accuracy", "f1_macro", "auc_macro_ovr"]
-        figure, axis = plt.subplots(figsize=(10, 3.8))
+        figure, axis = plt.subplots(figsize=(6.5, 2.9))
         models = [m for m in MODELS if m in set(part.model)]
         x = np.arange(len(models))
         for i, metric in enumerate(shown):
@@ -515,7 +547,8 @@ def results(runs: pd.DataFrame, sel_main: dict) -> None:
                 axis.scatter(np.full(len(values), x[k] + offset), values, s=14, color=PALETTE[i], alpha=0.45, linewidths=0, zorder=2)
                 axis.errorbar(x[k] + offset, values.mean(), yerr=values.std(ddof=1) if len(values) > 1 else 0, fmt="o",
                               color=PALETTE[i], markersize=6, capsize=3, zorder=3, label=METRIC_NAMES[metric] if k == 0 else None)
-        axis.set_xticks(x, [MODEL_NAMES[m] for m in models])
+        axis.set_xticks(x, [MODEL_NAMES[m].replace("-", "-\n", 1) if len(MODEL_NAMES[m]) > 12 else MODEL_NAMES[m]
+                            for m in models])
         axis.set_ylim(SCORE_FLOOR, 1.005)
         axis.axhline(1.0, color="#999999", linewidth=0.6, linestyle=":", zorder=1)
         axis.set_ylabel("Test score")
@@ -546,7 +579,7 @@ def results(runs: pd.DataFrame, sel_main: dict) -> None:
         add_table("Table11_ablation", "Ablation on the grouped split: test macro F1 (mean ± SD over seeds) as each framework stage "
                   "is added; brackets give the change relative to the baseline.", pd.DataFrame(ablation))
         paired_table(runs, protocol)
-        figure, axis = plt.subplots(figsize=(9, 4.2))
+        figure, axis = plt.subplots(figsize=(5.8, 3.2))
         part = runs[(runs.protocol == protocol) & runs.stage.isin(STAGES)]
         stages = [s for s in STAGES if s in set(part.stage)]
         x = np.arange(len(stages))
@@ -584,11 +617,16 @@ def results(runs: pd.DataFrame, sel_main: dict) -> None:
     best = runs[(runs.protocol == protocol) & (runs.stage == "A3_full_framework") & (runs.seed == 42)]
     if not best.empty:
         top = best.sort_values("f1_macro", ascending=False).iloc[0]
-        report = json.loads((R1 / protocol / "A3_full_framework" / "seed42" / top.model / "classification_report.json").read_text())
-        rows = [{"Class": cls(c), "Precision": f"{v['precision']:.3f}", "Recall (sensitivity)": f"{v['recall']:.3f}",
-                 "F1": f"{v['f1-score']:.3f}", "Test images": int(v["support"])} for c, v in report.items() if isinstance(v, dict) and "support" in v and c not in ("macro avg", "weighted avg")]
+        predictions = pd.read_csv(R1 / protocol / "A3_full_framework" / "seed42" / top.model / "test_predictions.csv")
+        per_class = per_class_intervals(predictions.label.to_numpy(), predictions.predicted.to_numpy(),
+                                        predictions.family.to_numpy())
+        fmt = lambda r, m: f"{r[m]:.3f} [{r[m + '_ci_low']:.3f}, {r[m + '_ci_high']:.3f}]"  # noqa: E731
+        rows = [{"Class": cls(r["class"]), "Precision [95% CI]": fmt(r, "precision"),
+                 "Recall (sensitivity) [95% CI]": fmt(r, "recall"), "F1 [95% CI]": fmt(r, "f1"),
+                 "Test images": int(r.support)} for _, r in per_class.iterrows()]
         add_table("Table13_per_class", f"Per-class test results of the best full-framework model on the grouped split "
-                  f"({MODEL_NAMES[top.model]}, seed 42).", pd.DataFrame(rows))
+                  f"({MODEL_NAMES[top.model]}, seed 42), with 95% cluster-bootstrap intervals (2,000 resamples of "
+                  "near-duplicate families).", pd.DataFrame(rows))
 
     control_rows = []
     for model in MODELS:
@@ -646,7 +684,7 @@ def confusion_grid(runs: pd.DataFrame, protocol: str, stage: str, fig_id: str, c
     part = runs[(runs.protocol == protocol) & (runs.stage == stage) & (runs.seed == 42)]
     if part.empty:
         return
-    figure, axes = plt.subplots(2, 3, figsize=(13, 8.4))
+    figure, axes = plt.subplots(2, 3, figsize=(6.5, 5.0))
     classes = sorted(pd.read_csv(R1 / protocol / "split_manifest.csv").label.unique())
     for axis, model in zip(axes.flat, MODELS):
         path = R1 / protocol / stage / "seed42" / model / "confusion_matrix.csv"
@@ -658,12 +696,13 @@ def confusion_grid(runs: pd.DataFrame, protocol: str, stage: str, fig_id: str, c
         acc = np.trace(matrix) / matrix.sum()
         labels = [CLASS_ABBR.get(c, c) for c in classes]
         sns.heatmap(matrix, annot=True, fmt="d", cmap="Blues", cbar=False, ax=axis, square=True,
-                    xticklabels=labels, yticklabels=labels, annot_kws={"fontsize": 9})
-        axis.set_title(f"{MODEL_NAMES[model]} (accuracy {acc:.3f})", fontsize=10)
-        axis.set_xlabel("Predicted")
-        axis.set_ylabel("Actual")
-        axis.tick_params(labelsize=8.5)
-        plt.setp(axis.get_xticklabels(), rotation=0)
+                    xticklabels=labels, yticklabels=labels, annot_kws={"fontsize": 8})
+        axis.set_title(f"{MODEL_NAMES[model]}\n(accuracy {acc:.3f})", fontsize=8.5)
+        position = list(MODELS).index(model)
+        axis.set_xlabel("Predicted" if position >= 3 else "")
+        axis.set_ylabel("Actual" if position % 3 == 0 else "")
+        axis.tick_params(labelsize=8, length=2)
+        plt.setp(axis.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
         plt.setp(axis.get_yticklabels(), rotation=0)
     figure.tight_layout()
     add_figure(fig_id, caption + " AS, angiosarcoma; CC, cholangiocarcinoma; HEM, hemangioma; HCC, hepatocellular carcinoma.", figure)
@@ -671,7 +710,7 @@ def confusion_grid(runs: pd.DataFrame, protocol: str, stage: str, fig_id: str, c
 
 def training_curves(runs: pd.DataFrame) -> None:
     for stage in ("A0_baseline", "A2_enhancement_segmentation"):
-        figure, axes = plt.subplots(2, 3, figsize=(13, 7))
+        figure, axes = plt.subplots(2, 3, figsize=(6.5, 4.8))
         found = False
         for axis, model in zip(axes.flat, MODELS):
             path = R1 / "grouped" / stage / "seed42" / model / "training_history.csv"

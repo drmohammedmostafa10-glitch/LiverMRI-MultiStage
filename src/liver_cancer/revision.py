@@ -37,6 +37,7 @@ from sklearn.metrics import (
     classification_report,
     confusion_matrix,
     f1_score,
+    precision_recall_fscore_support,
     precision_score,
     recall_score,
     roc_auc_score,
@@ -522,6 +523,31 @@ def paired_difference_interval(
                  for _ in range(n_boot)]
     low, high = np.percentile(resampled, [2.5, 97.5])
     return difference(np.arange(len(labels))), float(low), float(high)
+
+
+def per_class_intervals(labels: np.ndarray, predictions: np.ndarray, groups: np.ndarray,
+                        n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
+    """Per-class precision, recall and F1 with 95% cluster-bootstrap intervals (resampling near-duplicate families)."""
+    classes = np.unique(labels)
+
+    def scores(index: np.ndarray) -> np.ndarray:
+        values = precision_recall_fscore_support(labels[index], predictions[index], labels=classes, zero_division=0)
+        return np.array(values[:3])
+
+    rng = np.random.default_rng(seed)
+    _, inverse = np.unique(groups, return_inverse=True)
+    members = [np.flatnonzero(inverse == k) for k in range(inverse.max() + 1)]
+    resampled = np.array([scores(np.concatenate([members[k] for k in rng.integers(0, len(members), len(members))]))
+                          for _ in range(n_boot)])
+    point = scores(np.arange(len(labels)))
+    low, high = np.percentile(resampled, 2.5, axis=0), np.percentile(resampled, 97.5, axis=0)
+    rows = []
+    for i, name in enumerate(classes):
+        row = {"class": name, "support": int((labels == name).sum())}
+        for j, metric in enumerate(("precision", "recall", "f1")):
+            row.update({metric: point[j, i], f"{metric}_ci_low": low[j, i], f"{metric}_ci_high": high[j, i]})
+        rows.append(row)
+    return pd.DataFrame(rows)
 
 
 def paired_stage_comparison(protocol_root: str | Path, stages: list[str], baseline: str, models: list[str],
