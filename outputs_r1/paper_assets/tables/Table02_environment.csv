@@ -1,0 +1,16 @@
+﻿Component,Specification
+Operating system,Windows 11 (10.0.26300)
+CPU,Intel(R) Core(TM) Ultra 9 275HX
+RAM (GB),31.4
+GPU,NVIDIA GeForce RTX 5070 Ti Laptop GPU
+GPU memory (GB),11.9
+CUDA runtime,13.0
+Python,3.12.10
+PyTorch,2.13.0+cu130
+torchvision,0.28.0+cu130
+OpenCV,5.0.0
+scikit-learn,1.9.0
+NumPy,2.5.1
+pandas,3.0.5
+Matplotlib,3.11.1
+Seaborn,0.13.2

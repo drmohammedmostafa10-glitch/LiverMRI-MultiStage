@@ -1,0 +1,7 @@
+﻿reference classifier,test accuracy,test macro F1,test images,split
+1-nearest neighbour on 32×32 thumbnails (no learning),0.9922178988326849,0.9921809545385475,1799,image_level
+Random forest on background-corner statistics only (no anatomy),0.9332962757087271,0.9323789794676112,1799,image_level
+Random forest on JPEG file size only,0.9371873262923847,0.9368980108728507,1799,image_level
+1-nearest neighbour on 32×32 thumbnails (no learning),0.6137440758293838,0.6021751325663405,422,grouped
+Random forest on background-corner statistics only (no anatomy),0.6042654028436019,0.5972616846441169,422,grouped
+Random forest on JPEG file size only,0.46208530805687204,0.4613789468636501,422,grouped

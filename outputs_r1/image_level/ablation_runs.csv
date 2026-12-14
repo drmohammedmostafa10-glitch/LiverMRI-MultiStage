@@ -1,0 +1,25 @@
+﻿protocol,stage,model,seed,enhancement,segmentation,feature_optimization,epochs_run,best_epoch,training_seconds,device,accuracy,precision_macro,recall_macro,f1_macro,auc_macro_ovr,accuracy_ci_low,accuracy_ci_high,precision_macro_ci_low,precision_macro_ci_high,recall_macro_ci_low,recall_macro_ci_high,f1_macro_ci_low,f1_macro_ci_high,auc_macro_ovr_ci_low,auc_macro_ovr_ci_high,test_images,errors
+image_level,A0_baseline,resnet18,42,original,none,none (end-to-end head),17,12,677.2217970999991,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A0_baseline,densenet121,42,original,none,none (end-to-end head),25,25,3193.157976300001,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A0_baseline,efficientnet_b0,42,original,none,none (end-to-end head),20,15,1495.9013474000021,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A0_baseline,mobilenet_v3_small,42,original,none,none (end-to-end head),25,22,1339.2922519999993,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A0_baseline,convnext_tiny,42,original,none,none (end-to-end head),25,25,3275.2578957000005,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A0_baseline,swin_t,42,original,none,none (end-to-end head),25,21,2686.989925499998,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,resnet18,42,histogram_equalization,none,none (end-to-end head),24,19,1028.031121400003,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,densenet121,42,histogram_equalization,none,none (end-to-end head),25,25,3269.8954403000025,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,efficientnet_b0,42,histogram_equalization,none,none (end-to-end head),25,23,1398.5819852999994,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,mobilenet_v3_small,42,histogram_equalization,none,none (end-to-end head),25,25,952.0977638999975,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,convnext_tiny,42,histogram_equalization,none,none (end-to-end head),16,11,1350.344572300004,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A1_enhancement,swin_t,42,histogram_equalization,none,none (end-to-end head),16,11,1154.6396267000018,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,resnet18,42,histogram_equalization,kmeans,none (end-to-end head),23,18,630.2134975000008,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,densenet121,42,histogram_equalization,kmeans,none (end-to-end head),25,25,2085.372029900005,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,efficientnet_b0,42,histogram_equalization,kmeans,none (end-to-end head),25,23,1233.132074699999,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,mobilenet_v3_small,42,histogram_equalization,kmeans,none (end-to-end head),25,25,13044.047475,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,convnext_tiny,42,histogram_equalization,kmeans,none (end-to-end head),19,14,3968.984929899998,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A2_enhancement_segmentation,swin_t,42,histogram_equalization,kmeans,none (end-to-end head),22,17,1559.0052604000011,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,resnet18,42,histogram_equalization,kmeans,none (960 features) + retrained head,18,8,7.6899292999951285,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,densenet121,42,histogram_equalization,kmeans,none (2816 features) + retrained head,16,6,9.618456299998797,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,efficientnet_b0,42,histogram_equalization,kmeans,none (1456 features) + retrained head,16,6,9.627210200000263,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,mobilenet_v3_small,42,histogram_equalization,kmeans,none (664 features) + retrained head,24,14,12.829444899994996,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,convnext_tiny,42,histogram_equalization,kmeans,none (1440 features) + retrained head,22,12,12.046290600002976,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0
+image_level,A3_full_framework,swin_t,42,histogram_equalization,kmeans,none (1440 features) + retrained head,20,10,10.62722589999612,cuda,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1799,0

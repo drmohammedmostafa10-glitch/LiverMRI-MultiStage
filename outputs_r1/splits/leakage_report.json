@@ -1,0 +1,18 @@
+{
+  "image_level": {
+    "validation_images": 1799,
+    "validation_with_exact_copy_in_train": 0.9722067815453029,
+    "validation_with_family_member_in_train": 0.9894385769872152,
+    "test_images": 1799,
+    "test_with_exact_copy_in_train": 0.9722067815453029,
+    "test_with_family_member_in_train": 0.9883268482490273
+  },
+  "grouped": {
+    "validation_images": 423,
+    "validation_with_exact_copy_in_train": 0.0,
+    "validation_with_family_member_in_train": 0.0,
+    "test_images": 422,
+    "test_with_exact_copy_in_train": 0.0,
+    "test_with_family_member_in_train": 0.0
+  }
+}

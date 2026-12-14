@@ -1,0 +1,19 @@
+{
+  "accuracy": 0.9739336492890995,
+  "precision_macro": 0.9753404823025077,
+  "recall_macro": 0.974004252303331,
+  "f1_macro": 0.9739296727942648,
+  "auc_macro_ovr": 0.999649124615047,
+  "accuracy_ci_low": 0.9563193230573653,
+  "accuracy_ci_high": 0.9879518072289156,
+  "precision_macro_ci_low": 0.9579721309340316,
+  "precision_macro_ci_high": 0.9885275058476999,
+  "recall_macro_ci_low": 0.9578948556686981,
+  "recall_macro_ci_high": 0.9879175860522761,
+  "f1_macro_ci_low": 0.9567612506778387,
+  "f1_macro_ci_high": 0.9878851130001781,
+  "auc_macro_ovr_ci_low": 0.9991407995359783,
+  "auc_macro_ovr_ci_high": 0.9999247847206794,
+  "test_images": 422,
+  "errors": 11
+}

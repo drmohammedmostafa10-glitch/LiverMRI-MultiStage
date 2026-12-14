@@ -1,0 +1,31 @@
+seed: 42
+dataset_root: ../Liver_Dataset
+output_dir: outputs
+image_size: 224
+validation_fraction: 0.15
+test_fraction: 0.15
+
+preprocessing:
+  enhancement: neutrosophic
+  segmentation: none
+
+benchmarks:
+  enhancement_samples: 250
+  segmentation_samples: 100
+  feature_backbone: resnet18
+
+training:
+  models:
+    - resnet18
+    - densenet121
+    - efficientnet_b0
+    - mobilenet_v3_small
+    - convnext_tiny
+    - swin_t
+  pretrained: true
+  batch_size: 16
+  epochs: 25
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  patience: 5
+  num_workers: 0

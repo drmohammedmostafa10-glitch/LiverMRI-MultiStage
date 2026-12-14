@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+Liver_Dataset/
+outputs_r1/cache/
+outputs_r1/logs/
+*.pt

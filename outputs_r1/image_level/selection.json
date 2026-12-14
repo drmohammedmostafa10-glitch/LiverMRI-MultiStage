@@ -1,0 +1,6 @@
+{
+  "enhancement": "histogram_equalization",
+  "segmentation": "kmeans",
+  "feature_optimization": "none",
+  "rule": "rank-1 method of each benchmark computed on the validation partition only"
+}

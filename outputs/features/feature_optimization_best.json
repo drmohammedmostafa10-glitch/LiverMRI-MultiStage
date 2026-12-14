@@ -1,0 +1,6 @@
+{
+  "method": "pca",
+  "selected_features": 256,
+  "accuracy": 0.9972206781545303,
+  "macro_f1": 0.9972086808988996
+}

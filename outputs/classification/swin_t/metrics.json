@@ -1,0 +1,8 @@
+{
+  "loss": 0.04314809516403594,
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "auc_macro_ovr": 1.0
+}

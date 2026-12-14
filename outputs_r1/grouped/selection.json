@@ -1,0 +1,6 @@
+{
+  "enhancement": "clahe",
+  "segmentation": "kmeans",
+  "feature_optimization": "mutual_information",
+  "rule": "rank-1 method of each benchmark computed on the validation partition only"
+}

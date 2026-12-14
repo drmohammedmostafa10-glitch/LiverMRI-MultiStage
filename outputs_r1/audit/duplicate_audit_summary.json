@@ -1,0 +1,16 @@
+{
+  "files": 11991,
+  "unique_images": 2953,
+  "copies_per_unique_image": {
+    "3": 1,
+    "4": 2908,
+    "8": 43,
+    "12": 1
+  },
+  "exact_duplicates_across_classes": 0,
+  "similarity": "max Pearson correlation of 32x32 grayscale thumbnails over 4 flip variants",
+  "family_threshold": 0.97,
+  "near_duplicate_families": 1991,
+  "mixed_label_families": 166,
+  "unique_images_in_mixed_label_families": 738
+}

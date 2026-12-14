@@ -1,0 +1,45 @@
+{
+  "Angiosarcoma": {
+    "precision": 1.0,
+    "recall": 0.9397590361445783,
+    "f1-score": 0.968944099378882,
+    "support": 83.0
+  },
+  "Cholangiocarcinoma": {
+    "precision": 0.9052631578947369,
+    "recall": 1.0,
+    "f1-score": 0.9502762430939227,
+    "support": 86.0
+  },
+  "Healthy": {
+    "precision": 0.9880952380952381,
+    "recall": 0.9764705882352941,
+    "f1-score": 0.9822485207100592,
+    "support": 85.0
+  },
+  "Hemangioma": {
+    "precision": 1.0,
+    "recall": 0.8705882352941177,
+    "f1-score": 0.9308176100628931,
+    "support": 85.0
+  },
+  "Hepatocellular_Carcinoma": {
+    "precision": 0.8791208791208791,
+    "recall": 0.963855421686747,
+    "f1-score": 0.9195402298850575,
+    "support": 83.0
+  },
+  "accuracy": 0.9502369668246445,
+  "macro avg": {
+    "precision": 0.9544958550221707,
+    "recall": 0.9501346562721474,
+    "f1-score": 0.9503653406261628,
+    "support": 422.0
+  },
+  "weighted avg": {
+    "precision": 0.9545207577821695,
+    "recall": 0.9502369668246445,
+    "f1-score": 0.9504231690774533,
+    "support": 422.0
+  }
+}
